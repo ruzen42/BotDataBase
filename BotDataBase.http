@@ -1,0 +1,6 @@
+@BotDataBase_HostAddress = http://localhost:5045
+
+GET {{BotDataBase_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
