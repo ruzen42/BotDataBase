@@ -16,11 +16,12 @@
 
   ruzenbot-db:
     build: .
-    container_name: ruzen42/ruzenbot-db 
+    container_name: ruzenbot-db 
     environment:
       ConnectionStrings__DbConnection: "Host=postgres;Port=5432;Database=botdb;Username=postgres;Password=postgres;"
+      ASPNETCORE_ENVIRONMENT: Development
     ports:
-      - "8080:80"
+      - "8080:8080"
     depends_on:
       - postgres
     networks:
