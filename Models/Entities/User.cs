@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BotDataBase.Models.Entities;
 
-[Table("user_account")]
+[Table("users")]
 public class User
 {
     public User(long id, long money)
@@ -16,10 +16,10 @@ public class User
 
     [Key]
     [Column("id")]
-    public long Id { get; private set; } 
+    public long Id { get; set; } 
     
     [Column("money")]
-    public long Money { get; private set; } 
+    public long Money { get; set; } 
 
     public void AddMoney(long amount) => Money += amount;
     public void RemoveMoney(long amount) => Money -= amount;

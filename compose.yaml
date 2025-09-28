@@ -10,20 +10,25 @@
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d botdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - app-network
 
   ruzenbot-db:
     build: .
-    container_name: ruzenbot-db 
+    container_name: ruzenbot-db
     environment:
-      ConnectionStrings__DbConnection: "Host=postgres;Port=5432;Database=botdb;Username=postgres;Password=postgres;"
-      ASPNETCORE_ENVIRONMENT: Development
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DbConnection=Host=postgres;Port=5432;Database=botdb;Username=postgres;Password=postgres;Pooling=true;    
     ports:
-      - "8080:8080"
+      - "80:8080"
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     networks:
       - app-network
     restart: unless-stopped
