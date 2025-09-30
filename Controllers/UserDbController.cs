@@ -7,29 +7,20 @@ namespace BotDataBase.Controllers;
 
 [ApiController]
 [Route("api/users")]
-public class UserDbController : ControllerBase
+public class UserDbController(ILogger<UserDbController> logger, BotDbContext dbContext) : ControllerBase
 {
-    private readonly ILogger<UserDbController> _logger;
-    private readonly BotDbContext _dbContext;
-    
-    public UserDbController(ILogger<UserDbController> logger, BotDbContext dbContext)
-    {
-        _dbContext = dbContext;
-        _logger = logger;
-        logger.LogInformation("UserDbController created");
-    }
     [HttpGet]
     public async Task<ActionResult<List<User>>> Get()
     {
         try
         {
-            var users = await _dbContext.Users.ToListAsync();
-            _logger.LogInformation("Get all users: {users}", users);
+            var users = await dbContext.Users.ToListAsync();
+            logger.LogInformation("Get all users: {users}", users);
             return users;
         }
         catch (Exception ex)
         {
-            _logger.LogInformation("Error while get all users: {ex}", ex.Message);
+            logger.LogInformation("Error while get all users: {ex}", ex.Message);
             return Problem(
                 title: "Internal Server Error",
                 detail: ex.Message,
@@ -43,8 +34,8 @@ public class UserDbController : ControllerBase
     {
         if (!ModelState.IsValid)
             return BadRequest(ModelState);
-        var user = await _dbContext.Users.FirstOrDefaultAsync(x => x.Id == id);
-        _logger.LogInformation("Get user with id {id}", id);
+        var user = await dbContext.Users.FirstOrDefaultAsync(x => x.Id == id);
+        logger.LogInformation("Get user with id {id}", id);
         return user == null ? NotFound() : user;
     }
 
@@ -56,14 +47,14 @@ public class UserDbController : ControllerBase
         var id = user.Id;
         try
         {
-            _logger.LogInformation("Creating user with id {id}", id);
-            await _dbContext.Users.AddAsync(user);
-            await _dbContext.SaveChangesAsync();
+            logger.LogInformation("Creating user with id {id}", id);
+            await dbContext.Users.AddAsync(user);
+            await dbContext.SaveChangesAsync();
             return CreatedAtAction(nameof(GetById), new { id = user.Id }, user);
         }
         catch (Exception ex)
         {
-            _logger.LogError("Error while creating user with id: {id}, {ex}", id, ex.Message);
+            logger.LogError("Error while creating user with id: {id}, {ex}", id, ex.Message);
             return Problem(
                 title: "Internal Server Error",
                 detail: ex.Message,
@@ -80,14 +71,14 @@ public class UserDbController : ControllerBase
         var id = user.Id;
         try
         {
-            _logger.LogInformation("Creating user with id {id}", id);
-            _dbContext.Users.Update(user);
-            await _dbContext.SaveChangesAsync();
+            logger.LogInformation("Creating user with id {id}", id);
+            dbContext.Users.Update(user);
+            await dbContext.SaveChangesAsync();
             return Ok();
         }
         catch (Exception ex)
         {
-            _logger.LogError("Error while updating user with id: {id}, {ex}", id, ex.Message);
+            logger.LogError("Error while updating user with id: {id}, {ex}", id, ex.Message);
             return Problem(
                 title: "Internal Server Error",
                 detail: ex.Message,
@@ -103,17 +94,17 @@ public class UserDbController : ControllerBase
             return BadRequest(ModelState);
         try
         {
-            _logger.LogInformation("Deleting user with id {id}", id);
-            var user = await _dbContext.Users.FirstOrDefaultAsync(x => x.Id == id);
+            logger.LogInformation("Deleting user with id {id}", id);
+            var user = await dbContext.Users.FirstOrDefaultAsync(x => x.Id == id);
             if (user == null)
                 return NotFound();
-            _dbContext.Users.Remove(user);
-            await _dbContext.SaveChangesAsync();
+            dbContext.Users.Remove(user);
+            await dbContext.SaveChangesAsync();
             return Ok();
         }
         catch (Exception ex)
         {
-            _logger.LogError("Error while deleting user with id: {id}, {ex}", id, ex.Message);
+            logger.LogError("Error while deleting user with id: {id}, {ex}", id, ex.Message);
             return Problem(
                 title: "Internal Server Error",
                 detail: ex.Message,

@@ -9,13 +9,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="27dc449a-8572-404f-b25a-5c9047d7abce" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Controllers/AdminDbController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Models/Entities/Admin.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BotDataBase/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BotDataBase/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BotDataBase.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BotDataBase.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/UserDbController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/UserDbController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/BotDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/BotDbContext.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Models/Entities/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Models/Entities/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/appsettings.Development.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/appsettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/compose.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,9 +38,10 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Controllers/AdminDbController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Controllers/UserDbController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Models/Entities/Admin.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Models/Entities/User.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Services/DbService.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
@@ -161,7 +162,8 @@
       <updated>1758887466939</updated>
       <workItem from="1758887468592" duration="2170000" />
       <workItem from="1758994143850" duration="8634000" />
-      <workItem from="1759039751497" duration="4034000" />
+      <workItem from="1759039751497" duration="4125000" />
+      <workItem from="1759238038100" duration="3477000" />
     </task>
     <task id="LOCAL-00001" summary="init">
       <option name="closed" value="true" />

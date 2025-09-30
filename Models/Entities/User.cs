@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BotDataBase.Models.Entities;
 
 [Table("users")]
-public class User
+public record User
 {
     public User(long id, long money)
     {
